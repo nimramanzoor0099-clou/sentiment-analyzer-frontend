@@ -1,9 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
 
-const API_URL = "http://localhost:8000/predict";
+// const API_URL = "http://localhost:8000/predict";
+const API = import.meta.env.VITE_API_URL;
 const SIGNIFICANT = 0.02;
-
+fetch(`${API}/predict`, {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "ngrok-skip-browser-warning": "true",
+  },
+  body: JSON.stringify({ text }),
+})
 const EXAMPLES = [
   { name: "English mix", text: "The delivery was late, but the support team fixed it quickly and were lovely about it." },
   { name: "اردو", text: "یہ پروڈکٹ بہت شاندار ہے، مجھے بہت پسند آئی۔" },
