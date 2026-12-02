@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import "./App.css";
 
 // const API_URL = "http://localhost:8000/predict";
+const API = (import.meta.env.VITE_API_URL || "http://localhost:8000").replace(/\/$/, "");
 const API = import.meta.env.VITE_API_URL;
 const SIGNIFICANT = 0.02;
 fetch(`${API}/predict`, {
